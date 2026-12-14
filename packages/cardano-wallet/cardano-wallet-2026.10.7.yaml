@@ -1,0 +1,41 @@
+name: cardano-wallet
+version: 2026.10.7
+description: HTTP server and CLI for managing UTxOs and HD wallets in Cardano, by Cardano Foundation
+dependencies:
+  - cardano-node >= 11.1.3
+  - cardano-config >= 20260430
+installSteps:
+  - docker:
+      containerName: cardano-wallet
+      image: cardanofoundation/cardano-wallet:v2026-10-07@sha256:a9996d00e428d84b2b7f9f3f874fbbd0954b0c7e0465a693e4ac029b244e503d
+      command:
+        - /bin/sh
+        - -eu
+        - -c
+      args:
+        - |
+          if [ "{{ .Context.Network }}" = "mainnet" ]; then
+            exec cardano-wallet serve --node-socket /ipc/node.socket --database /wallet-db --listen-address 0.0.0.0 --mainnet
+          else
+            exec cardano-wallet serve --node-socket /ipc/node.socket --database /wallet-db --listen-address 0.0.0.0 --testnet /config/{{ .Context.Network }}/byron-genesis.json
+          fi
+      binds:
+        - '{{ .Paths.ContextDir }}/node-ipc:/ipc'
+        - '{{ .Paths.ContextDir }}/config/{{ .Context.Network }}:/config'
+        - '{{ .Paths.DataDir }}/wallet-db:/wallet-db'
+      ports:
+        - "8090"
+      pullOnly: false
+  - file:
+      binary: true
+      filename: cardano-wallet
+      source: files/cardano-wallet.sh.gotmpl
+outputs:
+  - name: rest
+    description: Cardano Wallet HTTP API
+    value: 'http://localhost:{{ index (index .Ports "cardano-wallet") "8090" }}'
+tags:
+  - docker
+  - linux
+  - darwin
+  - amd64
