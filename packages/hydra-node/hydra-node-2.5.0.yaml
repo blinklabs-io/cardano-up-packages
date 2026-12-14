@@ -1,0 +1,19 @@
+name: hydra-node
+version: 2.5.0
+description: Hydra Head protocol node for isomorphic, multi-party Cardano state channels
+installSteps:
+  - file:
+      binary: true
+      filename: hydra-node
+      url: 'https://github.com/cardano-scaling/hydra/releases/download/{{ .Package.Version }}/hydra-{{ if eq .System.ARCH "arm64" }}aarch64{{ else }}x86_64{{ end }}-{{ .System.OS }}-{{ .Package.Version }}.zip'
+      archive: zip
+      archivePath: hydra-node
+outputs:
+  - name: binary_path
+    description: Path to the hydra-node binary
+    value: '{{ .Paths.DataDir }}/hydra-node'
+tags:
+  - linux
+  - darwin
+  - amd64
+  - arm64

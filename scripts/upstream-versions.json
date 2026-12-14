@@ -9,6 +9,11 @@
     "tag_pattern": "v",
     "version_prefix": ""
   },
+  "hydra-node": {
+    "repo": "cardano-scaling/hydra",
+    "tag_pattern": "",
+    "version_prefix": ""
+  },
   "kupo": {
     "repo": "CardanoSolutions/kupo",
     "tag_pattern": "v",
