@@ -2,7 +2,11 @@ name: hydra-node
 version: 2.5.0
 description: Hydra Head protocol node for isomorphic, multi-party Cardano state channels
 installSteps:
-  - file:
+  - condition: >-
+      or (ne (printf "%s-%s" .System.OS .System.ARCH) "darwin-amd64") (fail
+      "hydra-node 2.5.0 has no darwin/amd64 (Intel macOS) release asset;
+      supported platforms are linux/amd64, linux/arm64, and darwin/arm64")
+    file:
       binary: true
       filename: hydra-node
       url: 'https://github.com/cardano-scaling/hydra/releases/download/{{ .Package.Version }}/hydra-{{ if eq .System.ARCH "arm64" }}aarch64{{ else }}x86_64{{ end }}-{{ .System.OS }}-{{ .Package.Version }}.zip'
