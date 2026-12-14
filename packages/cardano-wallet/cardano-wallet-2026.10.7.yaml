@@ -17,7 +17,7 @@ installSteps:
           if [ "{{ .Context.Network }}" = "mainnet" ]; then
             exec cardano-wallet serve --node-socket /ipc/node.socket --database /wallet-db --listen-address 0.0.0.0 --mainnet
           else
-            exec cardano-wallet serve --node-socket /ipc/node.socket --database /wallet-db --listen-address 0.0.0.0 --testnet /config/{{ .Context.Network }}/byron-genesis.json
+            exec cardano-wallet serve --node-socket /ipc/node.socket --database /wallet-db --listen-address 0.0.0.0 --testnet /config/byron-genesis.json
           fi
       binds:
         - '{{ .Paths.ContextDir }}/node-ipc:/ipc'
