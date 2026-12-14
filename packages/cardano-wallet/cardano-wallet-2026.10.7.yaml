@@ -24,7 +24,7 @@ installSteps:
         - '{{ .Paths.ContextDir }}/config/{{ .Context.Network }}:/config'
         - '{{ .Paths.DataDir }}/wallet-db:/wallet-db'
       ports:
-        - "8090"
+        - "127.0.0.1::8090"
       pullOnly: false
   - file:
       binary: true
