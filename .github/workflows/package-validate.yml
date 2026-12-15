@@ -9,6 +9,9 @@ on:
     tags:
       - v*
 
+permissions:
+  contents: read
+
 jobs:
   orchestrate:
-    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-package-validate.yml@d90d0eef9c2d00ecac430e1b184ac2993ac768fb
+    uses: blinklabs-io/shared-actions/.github/workflows/reuseable-package-validate.yml@main
