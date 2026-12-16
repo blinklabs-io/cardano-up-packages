@@ -9,4 +9,4 @@ fi
 docker exec \
 	-i "${_tty_flag[@]}" \
 	{{ .Package.Name }}-cardano-wallet \
-	cardano-wallet ${@}
+	cardano-wallet "$@"
