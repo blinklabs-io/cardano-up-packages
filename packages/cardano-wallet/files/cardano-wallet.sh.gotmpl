@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+# Run the cardano-wallet CLI against the running cardano-wallet service
+_tty_flag=()
+if [[ -t 0 && -t 1 ]]; then
+	_tty_flag=(-t)
+fi
+
+docker exec \
+	-i "${_tty_flag[@]}" \
+	{{ .Package.Name }}-cardano-wallet \
+	cardano-wallet "$@"

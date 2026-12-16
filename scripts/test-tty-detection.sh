@@ -21,6 +21,7 @@ TEMPLATES=(
   "packages/dingo/files/nview.sh.gotmpl"
   "packages/dingo/files/txtop.sh.gotmpl"
   "packages/cardano-cli/files/cardano-cli.sh.gotmpl"
+  "packages/cardano-wallet/files/cardano-wallet.sh.gotmpl"
 )
 
 WORKDIR=$(mktemp -d)
